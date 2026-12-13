@@ -18,7 +18,7 @@ export class AuthController {
 
     console.log(`${ error }`);
     return res.status(500).json({ error: 'Internal server error' });
-  }
+  };
 
   registerUser = (req: Request, res: Response) => {
 
@@ -30,7 +30,7 @@ export class AuthController {
       .then((user) => res.json(user))
       .catch((error) => this.handleError(error, res));
 
-  }
+  };
 
   loginUser = (req: Request, res: Response) => {
 
@@ -42,12 +42,16 @@ export class AuthController {
       .then((user) => res.json(user))
       .catch((error) => this.handleError(error, res));
 
-  }
+  };
 
   validateEmail = (req: Request, res: Response) => {
 
-    res.json('validateEmail');
+    const { token } = req.params;
 
-  }
+    this.authService.validateEmail(token)
+      .then( () => res.json('Email validated') )
+      .catch((error) => this.handleError(error, res));
+  
+  };
 
-}
+};
