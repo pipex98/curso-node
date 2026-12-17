@@ -7,7 +7,7 @@ export class LoginUserDto {
     public password: string,
   ) {}
 
-  static Create( object: { [key: string]: any }) : [string?, LoginUserDto?] {
+  static create( object: { [key: string]: any }) : [string?, LoginUserDto?] {
 
     const { email, password } = object;
 
