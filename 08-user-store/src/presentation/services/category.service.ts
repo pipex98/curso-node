@@ -28,7 +28,9 @@ export class CategoryService {
       }
 
     } catch (error) {
+
       throw CustomError.internalServerError(`${ error }`);
+      
     };
 
   };
@@ -57,7 +59,7 @@ export class CategoryService {
         limit: limit,
         total: total,
         next: `/api/categories?page${ ( page + 1 ) }&limit=${ limit }`,
-        prev: (page - 1 > 0) ? `/api/categories?page${ ( page - 1 ) }&limit=${ limit }` : null,
+        prev: ( page - 1 > 0 ) ? `/api/categories?page${ ( page - 1 ) }&limit=${ limit }` : null,
 
         categories: categories.map( category => ({
           id: category.id,
@@ -68,7 +70,9 @@ export class CategoryService {
       };  
 
     } catch (error) {
+
       throw CustomError.internalServerError('Internal Server Error');
+
     };
   };
 

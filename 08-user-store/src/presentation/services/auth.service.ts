@@ -13,6 +13,7 @@ export class AuthService {
   public registerUser = async ( registerUserDto: RegisterUserDto ) => {
 
     const existUser = await UserModel.findOne({ email: registerUserDto.email });
+
     if ( existUser ) throw CustomError.badRequest('Email already exist');
 
     try {
@@ -36,8 +37,10 @@ export class AuthService {
       }
 
     } catch (error) {
+
       throw CustomError.internalServerError(`${error}`);
-    }
+
+    };
   }
 
   public loginUser = async ( loginUserDto: LoginUserDto ) => {
