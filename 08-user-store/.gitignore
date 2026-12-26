@@ -4,6 +4,7 @@
 /mongo
 /postgres
 node_modules/
+uploads/
 dist/
 build/
 coverage/
